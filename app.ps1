@@ -80,11 +80,16 @@ try {
 
 $hasNode = $null -ne (Get-Command node -ErrorAction SilentlyContinue)
 
+# 代理：proxy.txt 优先，其次环境变量，最后探测常见本地端口
+. (Join-Path $root 'proxy.ps1')
 $proxy = ''
-if (Test-Path $proxyFile) {
-    $line = Get-Content $proxyFile -Raw
-    if ($line) { $line = $line.Trim() }
-    if ($line -match '^(https?|socks5?)://\S+$') { $proxy = $line }
+$proxySource = ''
+foreach ($r in (Get-ProxyRoutes -Root $root)) {
+    if ($r.Address -and $r.Address -ne '__system__') {
+        $proxy = $r.Address
+        $proxySource = $r.Label
+        break
+    }
 }
 
 function New-CommonArgs {
@@ -128,7 +133,15 @@ if (-not $Url) {
 if (-not $PSBoundParameters.ContainsKey('Quality')) {
     Write-Line ''
     Write-Line "    保存位置 : $OutDir"
-    if ($proxy) { Write-Line "    代理     : $proxy" } else { Write-Line '    代理     : 未配置，直连' }
+    if ($proxy) {
+        if ($proxySource -eq 'proxy.txt') {
+            Write-Line "    代理     : $proxy"
+        } else {
+            Write-Line "    代理     : $proxy  (自动检测，写进 proxy.txt 可固定)"
+        }
+    } else {
+        Write-Line '    代理     : 未配置，直连'
+    }
     if (-not $hasNode) { Write-Line '    提示     : 未检测到 Node.js，部分高画质格式可能拿不到' 'DarkYellow' }
     Write-Line ''
     Write-Line '    选择下载方式:'
