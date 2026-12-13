@@ -29,7 +29,16 @@ $tools     = Join-Path $root 'tools'
 $ytdlp     = Join-Path $tools 'yt-dlp.exe'
 $ffbin     = Join-Path $tools 'ffmpeg\bin'
 $proxyFile = Join-Path $root 'proxy.txt'
+$outdirFile = Join-Path $root 'outdir.txt'
 
+# 输出目录优先级：-OutDir 参数 > outdir.txt > 桌面\YouTube视频
+if (-not $OutDir) {
+    if (Test-Path $outdirFile) {
+        $cfg = Get-Content $outdirFile -Raw -ErrorAction SilentlyContinue
+        if ($cfg) { $cfg = $cfg.Trim() }
+        if ($cfg) { $OutDir = [Environment]::ExpandEnvironmentVariables($cfg) }
+    }
+}
 if (-not $OutDir) {
     $OutDir = Join-Path ([Environment]::GetFolderPath('Desktop')) 'YouTube视频'
 }

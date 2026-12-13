@@ -33,11 +33,13 @@
 也可以把链接直接拖到 `.bat` 文件上，跳过粘贴步骤。
 （链接里带 `&` 时拖拽可能被截断，这种情况改成粘贴即可。）
 
-文件默认保存到 `桌面\YouTube视频`。想换位置，用记事本打开 `.bat`，改这一行：
+文件默认保存到 `桌面\YouTube视频`。想换位置，在程序同目录建一个 `outdir.txt`，**里面只写一行完整路径**：
 
-```bat
-set "OUTDIR=%USERPROFILE%\Desktop\YouTube视频"
 ```
+D:\我的视频\YouTube
+```
+
+也可以写 `%USERPROFILE%\Videos\YouTube` 这样的环境变量。**不需要预先建好文件夹**，第一次下载时会自动创建。不想用文件配置的话，命令行参数 `-OutDir "D:\某处"` 优先级更高。
 
 ---
 
@@ -165,6 +167,7 @@ youtube-downloader/
 ├─ fetch-tools.ps1         ← 首次运行/更新时下载依赖
 ├─ proxy.ps1               ← 代理自动识别，被上面两个脚本共用
 ├─ proxy.txt.example       ← 代理配置模板
+├─ outdir.txt              ← 可选，自定义保存位置（自己建，不入库）
 ├─ README.md
 ├─ LICENSE
 └─ tools/                  ← 运行后生成，不入库
