@@ -1,0 +1,21 @@
+# 运行时下载的依赖，不入库
+tools/
+
+# 本机代理配置
+proxy.txt
+
+# 下载产物（如果你在仓库目录里试跑）
+*.mp4
+*.mkv
+*.webm
+*.mp3
+*.m4a
+*.srt
+*.vtt
+*.part
+*.ytdl
+
+# 系统杂项
+Thumbs.db
+desktop.ini
+.DS_Store
